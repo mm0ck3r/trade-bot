@@ -1,0 +1,28 @@
+[Unit]
+Description=KRW-XLM Scalping Bot
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/xlm_scalping_bot
+ExecStart=/usr/bin/python3 main.py
+Restart=on-failure
+RestartSec=10
+
+# 환경 변수 (또는 config/secrets.py 사용)
+# Environment=UPBIT_ACCESS_KEY=your_access_key
+# Environment=UPBIT_SECRET_KEY=your_secret_key
+
+# 리소스 제한
+MemoryLimit=512M
+CPUQuota=50%
+
+# 로그
+StandardOutput=append:/home/ubuntu/xlm_scalping_bot/logs/systemd.log
+StandardError=append:/home/ubuntu/xlm_scalping_bot/logs/systemd_error.log
+
+[Install]
+WantedBy=multi-user.target
